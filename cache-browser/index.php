@@ -10,7 +10,7 @@ class CacheBrowserPlugin extends \RainLoop\Plugins\AbstractPlugin
 		LICENSE     = 'Apache-2.0',
 		REQUIRED    = '2.36.0',
 		CATEGORY    = 'Cache',
-		DESCRIPTION = 'Show the saved message list and messages at once when "remember me" is on.';
+		DESCRIPTION = 'Show lists and opened messages instantly from the browser cache when "remember me" is on.';
 
 	public function Init(): void
 	{

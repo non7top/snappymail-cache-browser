@@ -1,7 +1,7 @@
 # snappymail-cache-browser
 
-A [SnappyMail](https://github.com/the-djmaze/snappymail) plugin that shows saved
-message lists and messages at once, then checks them against the server.
+A [SnappyMail](https://github.com/the-djmaze/snappymail) plugin that makes mail appear
+instantly: lists and opened messages come from the browser while the server is asked for changes.
 
 It saves only while the user is logged in with "remember me".
 
