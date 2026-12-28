@@ -1,0 +1,43 @@
+name: snappymail-cache-browser-test
+x-labels: &labels
+  local.repo: non7top/snappymail-cache-browser
+  local.purpose: snappymail cache-browser plugin test
+  local.lifecycle: disposable
+
+services:
+  dovecot:
+    # accepts any user with password "pass"
+    image: dovecot/dovecot:2.3.21
+    labels: *labels
+    tmpfs: ["/srv/mail:mode=1777"]
+
+  web:
+    image: php:8.3-cli
+    labels: *labels
+    user: "${DOCKER_UID:?}:${DOCKER_GID:?}"
+    environment:
+      PHP_CLI_SERVER_WORKERS: "4"
+    volumes:
+      - ${WORK:?}/snappymail:/app
+    command: ["php", "-S", "0.0.0.0:8000", "-t", "/app"]
+
+  seed:
+    image: python:3.13-slim
+    labels: *labels
+    user: "${DOCKER_UID:?}:${DOCKER_GID:?}"
+    volumes: [".:/test:ro"]
+    command: ["python", "-I", "/test/seed.py"]
+    depends_on: [dovecot]
+
+  browser:
+    image: mcp/puppeteer:latest
+    labels: *labels
+    user: "${DOCKER_UID:?}:${DOCKER_GID:?}"
+    working_dir: /project
+    environment:
+      HOME: /tmp
+    volumes:
+      - .:/test:ro
+      - ${WORK:?}/shots:/shots
+    entrypoint: ["node", "/test/test.js"]
+    depends_on: [web]
