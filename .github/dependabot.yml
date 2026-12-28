@@ -29,6 +29,13 @@ updates:
         patterns: ["*"]
   - package-ecosystem: docker-compose
     directory: /test
+    ignore:
+      # with 2.4 the test cannot reach the server over IMAPS; 2.3 is what Mailu runs
+      - dependency-name: dovecot/dovecot
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # the php:8.6-cli image lacks mbstring, which SnappyMail requires
+      - dependency-name: php
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     schedule:
       interval: weekly
     commit-message:
