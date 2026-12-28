@@ -7,12 +7,12 @@ x-labels: &labels
 services:
   dovecot:
     # accepts any user with password "pass"
-    image: dovecot/dovecot:2.3.21
+    image: dovecot/dovecot:2.4.5
     labels: *labels
     tmpfs: ["/srv/mail:mode=1777"]
 
   web:
-    image: php:8.3-cli
+    image: php:8.6-cli
     labels: *labels
     user: "${DOCKER_UID:?}:${DOCKER_GID:?}"
     environment:
@@ -22,7 +22,7 @@ services:
     command: ["php", "-S", "0.0.0.0:8000", "-t", "/app"]
 
   seed:
-    image: python:3.13-slim
+    image: python:3.15-slim
     labels: *labels
     user: "${DOCKER_UID:?}:${DOCKER_GID:?}"
     volumes: [".:/test:ro"]
