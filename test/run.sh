@@ -26,7 +26,7 @@ cat > "$D/domains/default.json" <<'EOF'
 "Sieve":{"host":"dovecot","port":4190,"type":0,"enabled":false,"ssl":{"verify_peer":false}},"whiteList":""}
 EOF
 mkdir -p "$D/plugins"
-cp -r "$here/../cache-browser" "$D/plugins/"
+cp -R "$here/../cache-browser" "$D/plugins/"
 sed -i '/^\[plugins\]/,/^\[/{s/^enable = .*/enable = On/;s/^enabled_list = .*/enabled_list = "cache-browser"/}' "$D/configs/application.ini"
 
 compose run --rm seed
