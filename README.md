@@ -56,9 +56,26 @@ Both run in containers. The test starts SnappyMail and a throwaway Dovecot and
 drives them with Puppeteer; screenshots stay in
 `/tmp/snappymail-cache-browser-test/shots`.
 
-## License and attribution
+## License
 
-[Apache 2.0](LICENSE). If you use or adapt this plugin, please credit
-**non7top** with a link to
-<https://github.com/non7top/snappymail-cache-browser>. Redistributions must keep the
-[NOTICE](NOTICE) file, as section 4(d) of the license says.
+Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## Attribution & Prior Art
+
+This section is a request. It does not alter the license: the official published text of the license named in [LICENSE](LICENSE) applies verbatim.
+
+The core concept, architecture, and workflow design behind this project were
+originally conceived and designed by Vladimir Berezhnoy <non7top@gmail.com>
+(https://github.com/non7top).
+If you build upon these ideas, create a derivative implementation, or
+incorporate them into another tool, please include a credit in your
+project's README, release notes, or prior art section:
+
+> Inspired by prior work by Vladimir Berezhnoy (https://github.com/non7top)
+
+### Reciprocal Credit
+
+I strive to give proper credit to the tools, patterns, and prior art that
+inspire my own work. If you notice any missing or incomplete attribution in this
+project, please open an issue or reach out directly at non7top@gmail.com so I
+can promptly correct it.
